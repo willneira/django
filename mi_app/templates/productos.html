@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos</title>
+    <style>
+    button {
+        margin: 5px;
+        padding: 8px 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+</style>
+
+</head>
+<body>
+    <h1>{{ titulo }}</h1>
+
+    <form method="get">
+        <button type="submit" name="disponibilidad" value="todos">Todos</button>
+        <button type="submit" name="disponibilidad" value="disponibles">Disponibles</button>
+        <button type="submit" name="disponibilidad" value="agotados">Agotados</button>
+    </form>
+
+    <ul>
+        {% for producto in productos %}
+            <li>{{ producto.nombre|upper }} - ${{ producto.precio|floatformat:0 }}</li>
+        {% empty %}
+            <li>No hay productos en esta categoría</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
